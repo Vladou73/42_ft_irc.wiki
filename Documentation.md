@@ -1,0 +1,1 @@
+Documentation écrite par des étudiants 42 ayant réalisé le projet : https://github.com/marineks/Ft_irc/blob/main/README.md
