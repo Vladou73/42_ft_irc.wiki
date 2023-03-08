@@ -1,1 +1,2 @@
-Documentation écrite par des étudiants 42 ayant réalisé le projet : https://github.com/marineks/Ft_irc/blob/main/README.md
+- Documentation écrite par des étudiants 42 ayant réalisé le projet : https://github.com/marineks/Ft_irc/blob/main/README.md
+- Intro sur les IRC et pas à pas pour les 1eres étapes : http://chi.cs.uchicago.edu/chirc/intro.html 
