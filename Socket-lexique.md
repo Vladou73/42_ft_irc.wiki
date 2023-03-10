@@ -73,11 +73,32 @@ gai_strerror() to get a printable version of the error code in the return value
 -free memory : `void freeaddrinfo(struct addrinfo *ai)` to avoid leaks
 Finally, when you’re done with the linked list, you need to call freeaddrinfo() to free up the memory
 (or it will be leaked, and Some People will get upset).
+
 ## Poll
+`int poll(struct pollfd *ufds, unsigned int nfds, int timeout);`
+
 
 poll() est une variation de [select](http://manpagesfr.free.fr/man/man2/select.2.html)(2) : il attend que l'un des descripteurs de fichier parmi un ensemble soit prêt pour effectuer des entrées-sorties.
 
+
+This function is very similar to select() in that they both watch sets of file descriptors for events, such
+as incoming data ready to recv(), socket ready to send() data to, out-of-band data ready to recv(),
+errors, etc.
+The basic idea is that you pass an array of nfds struct pollfds in ufds, along with a timeout in
+milliseconds (1000 milliseconds in a second). The timeout can be negative if you want to wait forever.
+If no event happens on any of the socket descriptors by the timeout, poll() will return.
+
+### pollfds
 L'ensemble des descripteurs de fichier à surveiller est indiqué dans l'argument `fds` qui est un tableau de structures nfds du type : `struct pollfd`
 
+```
+struct pollfd {
+ int fd; // the socket descriptor
+ short events; // bitmap of events we're interested in
+ short revents; // when poll() returns, bitmap of events that occurred 
+}
+```
+Each element in the array of `struct pollfds` represents one socket descriptor
 
-- `struct pollfd { int fd; // the socket descriptor; short events; // bitmap of events we're interested in; short revents; // when poll() returns, bitmap of events that occurred };`
+
+Test for events on multiple sockets simultaneously
