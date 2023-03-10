@@ -5,9 +5,42 @@
 - struct `addrinfo`. This structure is used to prep the socket address structures for subsequent use. It’s also used in host name lookups, and service name lookups. it’s one of the first things you’ll call when making a connection.
 - The `sockaddr` family of structures are designed to represent network addresses for different networking protocols.  The structure struct sockaddr is a generic structure that is used across calls to various socket library routines
 
+## getaddrinfo
+
+`int getaddrinfo(const char *nodename, const char *servname, const struct addrinfo *hints, struct addrinfo **res);`
+
+getaddrinfo() is an excellent function that will return information on a particular host name (such as its
+IP address) and load up a struct sockaddr for you, taking care of the gritty details (like if it’s IPv4 or
+IPv6). It replaces the old functions gethostbyname() and getservbyname().The description, below,
+contains a lot of information that might be a little daunting, but actual usage is pretty simple. It might be
+worth it to check out the examples first.
 
 
-### Poll
+**Parameters**
+- `nodename` = hostname or address. The address can be either a host name, like “www.example.com”, or an IPv4 or IPv6 address (passed as a string). This parameter can also be NULL if you’re using the AI_PASSIVE flag.
+- The `servname` parameter is basically the port number (passed as a string, like “80”), or it can be a service name, like “http” or “tftp” or “smtp” or “pop”, etc.
+- for input parameters, we have `hints.` This is really where you get to define what the getaddrinfo() function is going to do.
+
+
+**Flags**
+a look at the fields you need to set up before use.
+The ai_flags can be set to a variety of things, but here are a couple important ones. (Multiple flags can
+be specified by bitwise-ORing them together with the | operator). Check your man page for the complete
+list of flags.
+
+### To do before using getaddrinfo
+
+Zero the whole structure `hints` before use with memset().
+
+
+### Others
+
+- see errors : Returns zero on success, or nonzero on error. If it returns nonzero, you can use the function
+gai_strerror() to get a printable version of the error code in the return value
+
+-free memory : `void freeaddrinfo(struct addrinfo *ai)` to avoid leaks
+
+## Poll
 
 poll() est une variation de [select](http://manpagesfr.free.fr/man/man2/select.2.html)(2) : il attend que l'un des descripteurs de fichier parmi un ensemble soit prêt pour effectuer des entrées-sorties.
 
