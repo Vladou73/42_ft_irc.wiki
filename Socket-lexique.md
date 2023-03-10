@@ -35,7 +35,7 @@ struct addrinfo *ai_next; // next structure in linked list
 };
 ```
 - Zero the whole structure `hints` : `memset(&hints, 0, sizeof hints);`
-- chose the flags you want
+- chose the flags you want + ai (address infos) you want
 
 ### how to use addrinfo linked list
 
