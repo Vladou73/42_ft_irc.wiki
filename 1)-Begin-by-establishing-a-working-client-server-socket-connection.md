@@ -1,6 +1,6 @@
 Les étapes pour créer une connexion serveur/ client via socket
 
-## 1) Créer un socket sur une adresse de notre serveur
+## A) Créer et bind un socket sur une adresse de notre serveur
 Il s'agit de créer un point de communication sur une adresse IP valide de notre serveur
 1. Préparation des inputs pour utiliser `getaddrinfo`
 
@@ -8,13 +8,29 @@ Il s'agit de créer un point de communication sur une adresse IP valide de notre
 Créer une structure `struct addrinfo hints` et y renseigner le type d'adresse qu'on va chercher avec `getaddrinfo` ==> `memset` + Renseigner les différentes infos de la structure
 
 2. Utiliser `getaddrinfo`
-
-
-- préciser si besoin le `hostname/nodename` (si il s'agit de notre serveur local, on peut laisser à `NULL` la valeur sera remplie par la suite automatiquement avec `bind()`)
+- préciser si besoin le `hostname/nodename` (si il s'agit de notre serveur local / local address, on peut laisser à `NULL` la valeur sera remplie par la suite automatiquement avec `bind()`).
 - préciser le port sur lequel on veut écouter
 - envoyer notre structure `hints` qu'on a préparé pour préciser qu'est-ce qu'on cherche comme type d'addr info
 - puis il n'y aura plus qu'à parcourir toutes les adresses infos que getaddrinfo nous donne sous forme de liste chaînée (on doit aussi déclarer et fournir à getaddrinfo le 1er maillon de la chaîne)
 - ne pas oublier de catch les erreurs possibles de getaddrinfo avec `gai_strerror()`
 
-3. créer un socket sur une adresse valide de notre serveur donnée par `getaddrinfo`
-- on doit parcourir la liste chaînée 
+3. créer un socket sur une adresse valide de notre serveur
+
+
+A host can have more that one IP address. For example an IPv4 and an IPv6 address, or multiple IPv4 addresses. Therefore getaddrinfo() gives you a pointer to a linked list of one or more addrinfo structures
+- on doit parcourir la liste chaînée donnée par `getaddrinfo` et se connecter au premier auquel ça fonctionne
+- A chaque tour on va tenter de créer un socket()
+
+4. puis bind ce socket à notre port
+
+
+
+bind it to the port we passed in to getaddrinfo() : call bind() to attach itself to a specific port number.
+- `bind()` associates/assigns the socket with its local address (the adress given in argument to `bind()`)
+- `bind()` acts locally, which is to say it binds the end of the connection on the machine on which it is called, to the requested address and assigns the requested port to you.
+- `bind()` is used for defining the communication end point.
+
+5. Sortir de la boucle
+
+
+Dès qu'on a réussi à créer un socket et à le bind avec notre serveur sur le port indiqué, on sort de la boucle ==> on a notre socket
