@@ -11,16 +11,14 @@
 
 getaddrinfo() is an excellent function that will return information on a particular host name (such as its
 IP address) and load up a struct sockaddr for you, taking care of the gritty details (like if it’s IPv4 or
-IPv6). It replaces the old functions gethostbyname() and getservbyname().The description, below,
-contains a lot of information that might be a little daunting, but actual usage is pretty simple. It might be
-worth it to check out the examples first.
+IPv6). It replaces the old functions gethostbyname() and getservbyname().
 
 
 **Parameters**
 - `nodename` = hostname or address. The address can be either a host name, like “www.example.com”, or an IPv4 or IPv6 address (passed as a string). This parameter can also be NULL if you’re using the AI_PASSIVE flag.
 - The `servname` parameter is basically the port number (passed as a string, like “80”), or it can be a service name, like “http” or “tftp” or “smtp” or “pop”, etc.
 - for input parameters, we have `hints.` This is really where you get to define what the getaddrinfo() function is going to do.
-
+- after call of `getaddrinfo` The `res` will now point to a linked list of struct addrinfos, and you can go through this list to get all the addresses that match what you passed in with the `hints`.
 
 **Flags**
 a look at the fields you need to set up before use.
@@ -30,7 +28,7 @@ list of flags.
 
 ### To do before using getaddrinfo
 
-Zero the whole structure `hints` before use with memset().
+Zero the whole structure `hints` before use of `getaddrinfo` with memset().
 
 
 ### Others
