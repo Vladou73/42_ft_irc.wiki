@@ -14,4 +14,4 @@ poll() est une variation de [select](http://manpagesfr.free.fr/man/man2/select.2
 L'ensemble des descripteurs de fichier à surveiller est indiqué dans l'argument `fds` qui est un tableau de structures nfds du type : `struct pollfd`
 
 
-- `struct pollfd { int fd; _// the socket descriptor;_ short events; `// bitmap of events we're interested in;` short revents; `// when poll() returns, bitmap of events that occurred` };`
+- `struct pollfd { int fd; // the socket descriptor; short events; // bitmap of events we're interested in; short revents; // when poll() returns, bitmap of events that occurred };`
