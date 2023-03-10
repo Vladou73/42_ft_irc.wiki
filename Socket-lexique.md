@@ -1,8 +1,20 @@
-- `int` socket descriptor : descripteur référençant la socket
-- `socket()` crée un point de communication, et renvoie un descripteur.  `#include <sys/socket.h> ; int socket(int domain, int type, int protocol);`
+## socket()
+`#include <sys/socket.h> ; int socket(int domain, int type, int protocol);`
+
+
+`socket()` crée un point de communication, et renvoie un descripteur/Allocate a socket descriptor.
+
+
+Returns a new socket descriptor that you can use to do sockety things with. This is generally the first call
+in the whopping process of writing a socket program, and you can use the result for subsequent calls `to`
+`listen()`, `bind()`, `accept()`, or a variety of other functions.
+In usual usage, you get the values for these parameters from a call to getaddrinfo(), as shown in the
+example below. But you can fill them in by hand if you really want to.
+
 - `Stream sockets` (`SOCK_STREAM`) : c'est un type de socket. Support de dialogue garantissant l'intégrité des données, fournissant un flux de données binaires. They use the “The Transmission Control Protocol” (“TCP”). TCP makes sure your data arrives sequentially and error-free
 
 - struct `addrinfo`. This structure is used to prep the socket address structures for subsequent use. It’s also used in host name lookups, and service name lookups. it’s one of the first things you’ll call when making a connection.
+
 - The `sockaddr` family of structures are designed to represent network addresses for different networking protocols.  The structure struct sockaddr is a generic structure that is used across calls to various socket library routines
 
 ## getaddrinfo
