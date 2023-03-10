@@ -39,7 +39,13 @@ struct addrinfo *ai_next; // next structure in linked list
 
 ### how to use addrinfo linked list
 
+Now, it’s possible to get some addresses that don’t work for one reason or another, so what the Linux man
+page does is loops through the list doing a call to socket() and connect() (or bind() if you’re setting
+up a server with the AI_PASSIVE flag) until it succeeds.
+
+
 A host can have more that one IP address. For example an IPv4 and an IPv6 address, or multiple IPv4 addresses. Therefore getaddrinfo() gives you a pointer to a linked list of one or more addrinfo structures, and ai_next is the pointer to the next element, or NULL for the last element in the list.
+
 
 [Purpose of Linked list in struct addrinfo{} in socket programming](https://stackoverflow.com/questions/21797913/purpose-of-linked-list-in-struct-addrinfo-in-socket-programming)
 
@@ -53,7 +59,8 @@ C'est pour ça qu'on a besoin d'une boucle pour parcourir la linked list et pour
 gai_strerror() to get a printable version of the error code in the return value
 
 -free memory : `void freeaddrinfo(struct addrinfo *ai)` to avoid leaks
-
+Finally, when you’re done with the linked list, you need to call freeaddrinfo() to free up the memory
+(or it will be leaked, and Some People will get upset).
 ## Poll
 
 poll() est une variation de [select](http://manpagesfr.free.fr/man/man2/select.2.html)(2) : il attend que l'un des descripteurs de fichier parmi un ensemble soit prêt pour effectuer des entrées-sorties.
