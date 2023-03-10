@@ -13,23 +13,39 @@ getaddrinfo() is an excellent function that will return information on a particu
 IP address) and load up a struct sockaddr for you, taking care of the gritty details (like if it’s IPv4 or
 IPv6). It replaces the old functions gethostbyname() and getservbyname().
 
-
 **Parameters**
 - `nodename` = hostname or address. The address can be either a host name, like “www.example.com”, or an IPv4 or IPv6 address (passed as a string). This parameter can also be NULL if you’re using the AI_PASSIVE flag.
 - The `servname` parameter is basically the port number (passed as a string, like “80”), or it can be a service name, like “http” or “tftp” or “smtp” or “pop”, etc.
 - for input parameters, we have `hints.` This is really where you get to define what the getaddrinfo() function is going to do.
 - after call of `getaddrinfo` The `res` will now point to a linked list of struct addrinfos, and you can go through this list to get all the addresses that match what you passed in with the `hints`.
 
-**Flags**
-a look at the fields you need to set up before use.
-The ai_flags can be set to a variety of things, but here are a couple important ones. (Multiple flags can
-be specified by bitwise-ORing them together with the | operator). Check your man page for the complete
-list of flags.
-
 ### To do before using getaddrinfo
+the input parameter `struct addrinfo *hints` has to be prepared before using `getaddrinfo`
 
-Zero the whole structure `hints` before use of `getaddrinfo` with memset().
+```
+struct addrinfo {
+int ai_flags; // AI_PASSIVE, AI_CANONNAME, ...
+int ai_family; // AF_xxx
+int ai_socktype; // SOCK_xxx
+int ai_protocol; // 0 (auto) or IPPROTO_TCP, IPPROTO_UDP
+socklen_t ai_addrlen; // length of ai_addr
+char *ai_canonname; // canonical name for nodename
+struct sockaddr *ai_addr; // binary address
+struct addrinfo *ai_next; // next structure in linked list
+};
+```
+- Zero the whole structure `hints` : `memset(&hints, 0, sizeof hints);`
+- chose the flags you want
 
+### how to use addrinfo linked list
+
+A host can have more that one IP address. For example an IPv4 and an IPv6 address, or multiple IPv4 addresses. Therefore getaddrinfo() gives you a pointer to a linked list of one or more addrinfo structures, and ai_next is the pointer to the next element, or NULL for the last element in the list.
+
+[Purpose of Linked list in struct addrinfo{} in socket programming](https://stackoverflow.com/questions/21797913/purpose-of-linked-list-in-struct-addrinfo-in-socket-programming)
+
+
+
+C'est pour ça qu'on a besoin d'une boucle pour parcourir la linked list et pour chopper toutes les IP address du host concerné
 
 ### Others
 
