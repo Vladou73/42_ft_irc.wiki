@@ -1,11 +1,14 @@
+### Documentation generale
 - Documentation écrite par des étudiants 42 ayant réalisé le projet : https://github.com/marineks/Ft_irc/blob/main/README.md
 - Intro sur les IRC et pas à pas pour les 1eres étapes : http://chi.cs.uchicago.edu/chirc/intro.html 
 - Understand networks and socket connexions : https://beej.us/guide/bgnet/pdf/bgnet_a4_c_1.pdf
-- A link to the IRC Client Protocol with a good formatting : [Modern IRC Client Protocol](https://modern.ircdocs.horse/). You will find there a description of all the commands with correct syntax, expected Numerical Replies,...
+- Architecture of IRC [[RFC2810]](https://datatracker.ietf.org/doc/html/rfc2810) Internet Relay Chat: Architecture. This document describes the overall architecture of IRC.
 
+### Protocol Client Serveur
+- [[RFC2812]](https://datatracker.ietf.org/doc/html/rfc2812) Internet Relay Chat: Client Protocol. This document describes the protocol used between IRC clients and servers (sometimes referred to as the “client-server” protocol)
 
-- [[RFC2810]](https://datatracker.ietf.org/doc/html/rfc2810) Internet Relay Chat: Architecture. This document describes the overall architecture of IRC.
-
+### Channels
 - [[RFC2811]](https://datatracker.ietf.org/doc/html/rfc2811) Internet Relay Chat: Channel Management. This document describes how channels are managed in IRC.
 
-- [[RFC2812]](https://datatracker.ietf.org/doc/html/rfc2812) Internet Relay Chat: Client Protocol. This document describes the protocol used between IRC clients and servers (sometimes referred to as the “client-server” protocol)
+### IRC Client Protocol and commands
+- A link to the IRC Client Protocol with a good formatting : [Modern IRC Client Protocol](https://modern.ircdocs.horse/). You will find there a description of all the commands with correct syntax, expected Numerical Replies,...
