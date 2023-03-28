@@ -1,0 +1,1 @@
+- comment savoir quelles commandes des `operators` on doit coder ? elles ne sont pas specifiees dans le sujet
