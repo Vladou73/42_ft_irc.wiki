@@ -19,14 +19,14 @@ Créer une structure `struct addrinfo hints` et y renseigner le type d'adresse q
 
 A host can have more that one IP address. For example an IPv4 and an IPv6 address, or multiple IPv4 addresses. Therefore getaddrinfo() gives you a pointer to a linked list of one or more addrinfo structures
 - on doit parcourir la liste chaînée donnée par `getaddrinfo` et se connecter au premier auquel ça fonctionne
-- A chaque tour on va tenter de créer un socket()
+- A chaque tour on va tenter de créer un `socket()`
 
 4. puis bind ce socket à notre port
 
 
 
-bind it to the port we passed in to getaddrinfo() : call bind() to attach itself to a specific port number.
-- `bind()` associates/assigns the socket with its local address (the adress given in argument to `bind()`)
+bind it to the port we passed in to `getaddrinfo()` : call `bind()` to attach itself to a specific port number.
+- `bind()` associates/assigns the socket with its local address (the address given in argument to `bind()`)
 - `bind()` acts locally, which is to say it binds the end of the connection on the machine on which it is called, to the requested address and assigns the requested port to you.
 - `bind()` is used for defining the communication end point.
 
