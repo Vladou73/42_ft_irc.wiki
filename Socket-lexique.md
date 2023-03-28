@@ -78,27 +78,27 @@ Finally, when you’re done with the linked list, you need to call freeaddrinfo(
 `int poll(struct pollfd *ufds, unsigned int nfds, int timeout);`
 
 
-poll() est une variation de [select](http://manpagesfr.free.fr/man/man2/select.2.html)(2) : il attend que l'un des descripteurs de fichier parmi un ensemble soit prêt pour effectuer des entrées-sorties.
+`poll()` est une variation de [select](http://manpagesfr.free.fr/man/man2/select.2.html)(2) : il attend que l'un des descripteurs de fichier parmi un ensemble soit prêt pour effectuer des entrées-sorties.
 
 
-In a nutshell, we’re going to ask the operating system to do all the dirty work for us, and just let us
+In a nutshell, we’re going to ask the operating system to let us
 know when some data is ready to read on which sockets. In the meantime, our process can go to sleep,
 saving system resources.
-The general gameplan is to keep an array of struct pollfds with information about which socket
+The general gameplan is to keep an array of `struct pollfds` with information about which socket
 descriptors we want to monitor, and what kind of events we want to monitor for. The OS will block on
-the poll() call until one of those events occurs (e.g. “socket ready to read!”) or until a user-specified
+the `poll()` call until one of those events occurs (e.g. “socket ready to read!”) or until a user-specified
 timeout occurs.
 
 
-This function is very similar to select() in that they both watch sets of file descriptors for events, such
-as incoming data ready to recv(), socket ready to send() data to, out-of-band data ready to recv(),
+This function is very similar to `select()` in that they both watch sets of file descriptors for events, such
+as incoming data ready to `recv()`, socket ready to `send()` data to, out-of-band data ready to `recv()`,
 errors, etc.
-The basic idea is that you pass an array of nfds struct pollfds in ufds, along with a timeout in
+The basic idea is that you pass an array of `nfds struct pollfds` in `ufds`, along with a timeout in
 milliseconds (1000 milliseconds in a second). The timeout can be negative if you want to wait forever.
-If no event happens on any of the socket descriptors by the timeout, poll() will return.
+If no event happens on any of the socket descriptors by the timeout, `poll()` will return.
 
 ### pollfds
-L'ensemble des descripteurs de fichier à surveiller est indiqué dans l'argument `fds` qui est un tableau de structures nfds du type : `struct pollfd`
+L'ensemble des descripteurs de fichier à surveiller est indiqué dans l'argument `fds` qui est un tableau de structures `nfds` du type : `struct pollfd`
 
 ```
 struct pollfd {
