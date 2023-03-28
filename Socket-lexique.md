@@ -15,7 +15,7 @@ example below. But you can fill them in by hand if you really want to.
 
 - struct `addrinfo`. This structure is used to prep the socket address structures for subsequent use. It’s also used in host name lookups, and service name lookups. it’s one of the first things you’ll call when making a connection.
 
-- The `sockaddr` family of structures are designed to represent network addresses for different networking protocols.  The structure struct sockaddr is a generic structure that is used across calls to various socket library routines
+- The `sockaddr` family of structures are designed to represent network addresses for different networking protocols.  The structure `struct sockaddr` is a generic structure that is used across calls to various socket library routines
 
 ## getaddrinfo
 
