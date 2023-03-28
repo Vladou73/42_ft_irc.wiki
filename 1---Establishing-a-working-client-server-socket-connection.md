@@ -44,3 +44,7 @@ Dès qu'on a réussi à créer un socket et à le bind avec notre serveur sur le
 - Dans cette boucle, lancer `poll()` sur notre array de fds et avec un timeout (on fait un timout négatif pour écouter à l'infini ?). Et voilà, on pause le systeme (un peu comme un sleep) en attendant qu'un event arrive et que poll réagisse
 - After `poll()` returns, you can check the `revents` field to see if `POLLIN` or `POLLOUT` is set, indicating that
 event occurred.
+
+## C) next steps : listen et accept
+- https://linux.die.net/man/2/listen
+- https://linux.die.net/man/2/accept
