@@ -21,8 +21,8 @@ example below. But you can fill them in by hand if you really want to.
 
 `int getaddrinfo(const char *nodename, const char *servname, const struct addrinfo *hints, struct addrinfo **res);`
 
-getaddrinfo() is an excellent function that will return information on a particular host name (such as its
-IP address) and load up a struct sockaddr for you, taking care of the gritty details (like if it’s IPv4 or
+`getaddrinfo()` is an excellent function that will return information on a particular host name (such as its
+IP address) and load up a `struct sockaddr` for you, taking care of the gritty details (like if it’s IPv4 or
 IPv6). It replaces the old functions gethostbyname() and getservbyname().
 
 **Parameters**
