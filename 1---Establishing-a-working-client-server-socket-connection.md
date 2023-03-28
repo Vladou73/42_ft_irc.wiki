@@ -39,8 +39,8 @@ Dès qu'on a réussi à créer un socket et à le bind avec notre serveur sur le
 `poll()` watches sets of file descriptors for events, such as incoming data ready to recv(), socket ready to send() data to
 1. préparer le set de fds (correspondants à nos sockets) à observer
 - allouer de la mémoire pour l'array des structures pollfd à observer `struct pollfd *pfds = malloc(sizeof *pfds * nombre_de_fd_voulus);` ==> Est-ce qu'on a besoin de plusieurs fds ou bien un seul (puisqu'on a qu'un seul port de notre serveur sur lequel on a mis un socket à écouter ?)
-- renseigner le fd de notre socket précédemment créé dans un des poll_fd de notre array ainsi que le type d'event qu'on veut observer (bitwise ou avec les macros POLLIN POLLOUT)
+- renseigner le fd de notre socket précédemment créé dans un des `poll_fd` de notre array ainsi que le type d'event qu'on veut observer (bitwise ou avec les macros `POLLIN` `POLLOUT`)
 - Lancer notre boucle principale infinie
-- Dans cette boucle, lancer `poll()` sur notre array de fds et avec un timeout (on fait un timout négatif pour écouter à l'infini ?). Et voilà, on pose le systeme (un peu comme un sleep) en attendant qu'un event arrive et que poll réagisse
-- After poll() returns, you can check the revents field to see if POLLIN or POLLOUT is set, indicating that
+- Dans cette boucle, lancer `poll()` sur notre array de fds et avec un timeout (on fait un timout négatif pour écouter à l'infini ?). Et voilà, on pause le systeme (un peu comme un sleep) en attendant qu'un event arrive et que poll réagisse
+- After `poll()` returns, you can check the `revents` field to see if `POLLIN` or `POLLOUT` is set, indicating that
 event occurred.
