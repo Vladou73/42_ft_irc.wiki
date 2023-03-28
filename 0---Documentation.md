@@ -1,3 +1,4 @@
 - Documentation écrite par des étudiants 42 ayant réalisé le projet : https://github.com/marineks/Ft_irc/blob/main/README.md
 - Intro sur les IRC et pas à pas pour les 1eres étapes : http://chi.cs.uchicago.edu/chirc/intro.html 
 - Understand networks and socket connexions : https://beej.us/guide/bgnet/pdf/bgnet_a4_c_1.pdf
+- A link to the IRC Client Protocol with a good formatting : [Modern IRC Client Protocol](https://modern.ircdocs.horse/). You will find there a description of all the commands with correct syntax, expected Numerical Replies,...
