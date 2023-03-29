@@ -31,6 +31,7 @@ bind it to the port we passed in to `getaddrinfo()` : call `bind()` to attach it
 - `bind()` is used for defining the communication end point.
 
 5. Sortir de la boucle
+Dès qu'on a réussi à créer un socket et à le bind avec notre serveur sur le port indiqué, on sort de la boucle ==> on a notre socket
 
 ### Example
 ```
@@ -124,9 +125,6 @@ int main()
     return 0;
 }
 ```
-
-
-Dès qu'on a réussi à créer un socket et à le bind avec notre serveur sur le port indiqué, on sort de la boucle ==> on a notre socket
 
 ## B) Ecouter les événements arrivant sur ce socket avec poll()
 `poll()` watches sets of file descriptors for events, such as incoming data ready to recv(), socket ready to send() data to
