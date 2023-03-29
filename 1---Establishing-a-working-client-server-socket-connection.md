@@ -21,6 +21,13 @@ A host can have more that one IP address. For example an IPv4 and an IPv6 addres
 - on doit parcourir la liste chaînée donnée par `getaddrinfo` et se connecter au premier auquel ça fonctionne
 - A chaque tour on va tenter de créer un `socket()`
 
+3. bis utiliser setsockopt() avec le flag SO_REUSEADDR en cas de crash
+
+is a system call in C that allows you to set various options for a socket. One common option that is often set using setsockopt() is SO_REUSEADDR.
+
+When you bind a socket to a local address using bind(), that address becomes unavailable for reuse by other sockets until the bound socket is closed. However, there are cases where you might want to bind a new socket to the same local address while the old socket is still active. For example, if you are implementing a server that needs to restart after a crash, you might want to bind a new socket to the same address as the old socket, even if the old socket hasn't yet been closed.
+
+
 4. puis bind ce socket à notre port
 
 
