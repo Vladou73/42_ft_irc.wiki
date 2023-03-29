@@ -7,7 +7,7 @@
 ### Protocol Client Serveur
 - [[RFC2812]](https://datatracker.ietf.org/doc/html/rfc2812) Internet Relay Chat: Client Protocol. This document describes the protocol used between IRC clients and servers (sometimes referred to as the “client-server” protocol)
 
-- [https://www.youtube.com/watch?v=cNdlrbZSkyQ](https://www.youtube.com/watch?v=cNdlrbZSkyQ)
+- Video creation d'un server avec un client telnet [https://www.youtube.com/watch?v=cNdlrbZSkyQ](https://www.youtube.com/watch?v=cNdlrbZSkyQ)
 
 ### Channels
 - [[RFC2811]](https://datatracker.ietf.org/doc/html/rfc2811) Internet Relay Chat: Channel Management. This document describes how channels are managed in IRC.
