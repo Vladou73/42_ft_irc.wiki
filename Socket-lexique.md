@@ -109,5 +109,14 @@ struct pollfd {
 ```
 Each element in the array of `struct pollfds` represents one socket descriptor
 
+If you have only one server, you will typically have only one listener socket that is bound to a specific port and is waiting for incoming connections from clients. The file descriptor associated with this listener socket is what you're setting up in the code you provided using `pfds[0].fd = listener.`
+
+However, as clients connect to the server, the server will create new file descriptors to handle communication with each client. These file descriptors represent the client sockets and are used to send and receive data between the server and the client.
+
+In a typical server implementation, you might use an event-driven model, where the server listens on the listener socket for incoming connections using `poll()` or a similar system call. When a new client connects, the server creates a new file descriptor to represent the client socket, and adds this file descriptor to the list of file descriptors that the server is monitoring using `poll()`.
+
+Each file descriptor has an associated integer value that is used to identify the socket or file that the descriptor represents. These integers are called file descriptor numbers, or "fd" for short, and are used to perform I/O operations on the corresponding socket or file. The file descriptor numbers start from 0 and are assigned sequentially by the operating system as new file descriptors are created.
+
+In the code you provided, pfds is an array of `pollfd` structures, which represent the file descriptors that the program is monitoring with `poll()`. `pfds[0]` corresponds to the listener socket file descriptor, and pfds[0].fd is set to the file descriptor number of the listener socket. Additional elements in the pfds array can be used to monitor other file descriptors, such as client sockets, if your server supports multiple clients.
 
 Test for events on multiple sockets simultaneously
