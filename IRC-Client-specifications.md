@@ -1,3 +1,6 @@
+https://datatracker.ietf.org/doc/html/rfc2812
+
+
 - Client Locator : To be able to exchange messages, two clients must be able to locate
    each other.
 
