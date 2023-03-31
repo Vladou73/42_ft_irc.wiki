@@ -18,7 +18,7 @@ The command MUST either be a valid IRC command or a 3 digit number represented i
 ## Taille et fin de message
 - Fin : IRC messages are always lines of characters terminated with a CR-LF (Carriage Return - Line Feed) pair `/r/n`
 - Taille : messages SHALL NOT exceed 512 characters including the trailing CR-LF. Thus, there are 510 characters maximum allowed for the command and its parameters. There is no provision for continuation of message lines.  See [section 6](https://datatracker.ietf.org/doc/html/rfc2812#section-6) for more details about current implementations.
-
+- any message with more than 510 characters (not counting the delimiter) will be truncated, with the last two characters replaced with `\r\n`
 ## caracteres interdits
 
 The NUL (%x00) character is not special in message framing, and
