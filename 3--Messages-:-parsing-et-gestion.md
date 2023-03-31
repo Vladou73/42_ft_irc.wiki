@@ -2,22 +2,20 @@ Doc
 - http://chi.cs.uchicago.edu/chirc/irc.html#message-format
 - https://datatracker.ietf.org/doc/html/rfc2812#section-2.3
 
-
-## Messages 
 Un message comporte jusqu'a 3 parties. The prefix, command, and all parameters are separated
    by one ASCII space character (0x20) each
 - the prefix (OPTIONAL)
 - the command
 - the command parameters (max 15 chars)
 
-### Prefix
+## Prefix
 - The presence of a prefix is indicated with a single leading ASCII colon character (':', 0x3b), which MUST be the first character of the    message itself. There MUST be NO gap (whitespace) between the colon and the prefix. 
 - The prefix is used by servers to indicate the true origin of the message.  If the prefix is missing from the message, it is assumed to have originated from the connection from which it was received from.  **Clients SHOULD NOT use a prefix when sending a message; if they use one, the only valid prefix is the registered nickname associated with the client.
 
-### Command
+## Command
 The command MUST either be a valid IRC command or a 3 digit number represented in ASCII text.
 
-### taille et fin de message
+## Taille et fin de message
 - Fin : IRC messages are always lines of characters terminated with a CR-LF (Carriage Return - Line Feed) pair `/r/n`
 - Taille : messages SHALL NOT exceed 512 characters including the trailing CR-LF. Thus, there are 510 characters maximum allowed for the command and its parameters. There is no provision for continuation of message lines.  See [section 6](https://datatracker.ietf.org/doc/html/rfc2812#section-6) for more details about current implementations.
 
