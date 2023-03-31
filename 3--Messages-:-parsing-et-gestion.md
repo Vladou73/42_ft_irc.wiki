@@ -25,3 +25,16 @@ The NUL (%x00) character is not special in message framing, and
          basically could end up inside a parameter, but it would cause
          extra complexities in normal C string handling. Therefore, NUL
          is not allowed within messages.
+
+## Replies
+https://datatracker.ietf.org/doc/html/rfc2812#section-5
+
+
+Most of the messages sent to the server generate a reply of some
+   sort.  The most common reply is the numeric reply, used for both
+   errors and normal replies.  The numeric reply MUST be sent as one
+   message consisting of the sender prefix, the three-digit numeric, and
+   the target of the reply.  A numeric reply is not allowed to originate
+   from a client. a numeric reply is just like a 
+   normal message, except that the keyword is made up of 3 numeric
+   digits rather than a string of letters.
