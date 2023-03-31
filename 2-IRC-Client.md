@@ -20,7 +20,10 @@ exemple : Irssi [https://irssi.org/](https://irssi.org/)
    nickname.
 
 
-### Operators -> TO DO : eclaircir ce qui est inclus dans le projet
+### Operators
+** -> TO DO** : eclaircir ce qui est inclus dans le projet
+
+
 a special class of users (operators) is allowed to perform
    general maintenance functions on the network. Operators SHOULD be able to perform
    basic network tasks such as disconnecting and reconnecting servers as
@@ -31,7 +34,10 @@ a special class of users (operators) is allowed to perform
 - `KILL` : see [section 3.7.1](https://datatracker.ietf.org/doc/html/rfc2812#section-3.7.1).
 - `SQUIT` and `CONNECT` : [3.1.8](https://datatracker.ietf.org/doc/html/rfc2812#section-3.1.8)
 
-## Securite - TO DO : Voir les points dont on doit se soucier
+## Securite
+** - TO DO** : Voir les points dont on doit se soucier
+
+
 
    The IRC protocol itself enables several possibilities of transferring
    data between clients, and just like with other transfer mechanisms
