@@ -6,7 +6,7 @@ Un message comporte jusqu'a 3 parties. The prefix, command, and all parameters a
    by one ASCII space character (0x20) each
 - the prefix (OPTIONAL)
 - the command
-- the command parameters (max 15 chars)
+- the command parameters (max 15 params)
 
 ## Prefix
 - The presence of a prefix is indicated with a single leading ASCII colon character (':', 0x3b), which MUST be the first character of the    message itself. There MUST be NO gap (whitespace) between the colon and the prefix. 
