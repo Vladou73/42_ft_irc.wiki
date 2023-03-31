@@ -7,9 +7,31 @@ L'ordinateur client est généralement un ordinateur personnel ordinaire, équip
 exemple : Irssi [https://irssi.org/](https://irssi.org/)
 
 
+- Liste des specifications pour les clients IRC : https://datatracker.ietf.org/doc/html/rfc2812
+
+## Labels
+
+- a netwide unique identifier (whose format depends on the type of
+   client)
+
+### Users
+- Each user is distinguished from other users by a unique nickname with max length = 9 characters.  See the protocol
+   grammar rules ([section 2.3.1](https://datatracker.ietf.org/doc/html/rfc2812#section-2.3.1)) for what may and may not be used in a
+   nickname.
 
 
-### Securite - Voir les points dont on doit se soucier
+### Operators -> TO DO : eclaircir ce qui est inclus dans le projet
+a special class of users (operators) is allowed to perform
+   general maintenance functions on the network. Operators SHOULD be able to perform
+   basic network tasks such as disconnecting and reconnecting servers as
+   needed.  In recognition of this need, the protocol discussed herein
+   provides for operators only to be able to perform such functions.
+
+   Exemples
+- `KILL` : see [section 3.7.1](https://datatracker.ietf.org/doc/html/rfc2812#section-3.7.1).
+- `SQUIT` and `CONNECT` : [3.1.8](https://datatracker.ietf.org/doc/html/rfc2812#section-3.1.8)
+
+## Securite - TO DO : Voir les points dont on doit se soucier
 
    The IRC protocol itself enables several possibilities of transferring
    data between clients, and just like with other transfer mechanisms
