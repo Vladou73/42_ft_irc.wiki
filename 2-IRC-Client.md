@@ -6,7 +6,7 @@ L'ordinateur client est généralement un ordinateur personnel ordinaire, équip
 
 exemples : 
 - Irssi [https://irssi.org/](https://irssi.org/)
-- [Netcat](https://www.commandlinux.com/man-page/man1/nc.1.html) (nc)
+- [Netcat](https://www.commandlinux.com/man-page/man1/nc.1.html) (nc) : https://linux.die.net/man/1/nc
 
 Liste des specifications pour les clients IRC se connectant a un server en tant que user : https://datatracker.ietf.org/doc/html/rfc2812
 
