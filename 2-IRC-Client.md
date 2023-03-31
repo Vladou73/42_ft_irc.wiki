@@ -4,8 +4,9 @@ Dans un réseau informatique, un client est le logiciel qui envoie des demandes 
 
 L'ordinateur client est généralement un ordinateur personnel ordinaire, équipés de logiciels relatifs aux différents types de demandes qui vont être envoyées, comme un navigateur web, un logiciel client pour le World wide web.
 
-exemple : Irssi [https://irssi.org/](https://irssi.org/)
-
+exemples : 
+- Irssi [https://irssi.org/](https://irssi.org/)
+- [Netcat](https://www.commandlinux.com/man-page/man1/nc.1.html) (nc)
 
 Liste des specifications pour les clients IRC se connectant a un server en tant que user : https://datatracker.ietf.org/doc/html/rfc2812
 
