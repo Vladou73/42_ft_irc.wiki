@@ -20,3 +20,4 @@ https://www.rfc-editor.org/rfc/rfc2813#section-4.2
            ERR_TOOMANYTARGETS              ERR_UNAVAILRESOURCE
            RPL_TOPIC
 ```
+- Examples: JOIN message from WiZ: `:WiZ JOIN #Twilight_zone`
