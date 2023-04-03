@@ -10,6 +10,10 @@ exemples :
 
 Liste des specifications pour les clients IRC se connectant a un server en tant que user : https://datatracker.ietf.org/doc/html/rfc2812
 
+## Connexion
+
+https://datatracker.ietf.org/doc/html/rfc2812#section-3.1
+
 ## Labels
 
 - a netwide unique identifier (whose format depends on the type of
@@ -36,7 +40,7 @@ a special class of users (operators) is allowed to perform
 - `SQUIT` and `CONNECT` : [3.1.8](https://datatracker.ietf.org/doc/html/rfc2812#section-3.1.8)
 
 ## Securite
-** - TO DO** : Voir les points dont on doit se soucier
+*- TO DO* : Voir les points dont on doit se soucier
 
 
 
