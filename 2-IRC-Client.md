@@ -14,6 +14,16 @@ Liste des specifications pour les clients IRC se connectant a un server en tant 
 
 https://datatracker.ietf.org/doc/html/rfc2812#section-3.1
 
+
+
+
+When a server successfully registers a new user connection, it is
+   REQUIRED to send to the user unambiguous messages stating: the user
+   identifiers upon which it was registered (RPL_WELCOME), the server
+   name and version (RPL_YOURHOST), the server birth information
+   (RPL_CREATED), available user and channel modes (RPL_MYINFO), and it
+   MAY send any introductory messages which may be deemed appropriate.
+
 ## Labels
 
 - a netwide unique identifier (whose format depends on the type of
