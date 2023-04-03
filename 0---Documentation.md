@@ -4,6 +4,11 @@
 - Understand networks and socket connexions : https://beej.us/guide/bgnet/pdf/bgnet_a4_c_1.pdf
 - Architecture of IRC [[RFC2810]](https://datatracker.ietf.org/doc/html/rfc2810) Internet Relay Chat: Architecture. This document describes the overall architecture of IRC.
 
+### Documentation officielle des IRC via les RFC
+https://fr.wikipedia.org/wiki/RFC_1459#cite_note-RFC-2813-t-d-5
+
+- derniere version en cours : https://www.rfc-editor.org/rfc/rfc2813
+
 ### Protocol Client Serveur
 - [[RFC2812]](https://datatracker.ietf.org/doc/html/rfc2812) Internet Relay Chat: Client Protocol. This document describes the protocol used between IRC clients and servers (sometimes referred to as the “client-server” protocol)
 
