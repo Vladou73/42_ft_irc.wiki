@@ -65,7 +65,18 @@ The <name> specified by this command is separate to the accounts specified by SA
 Numeric Replies:
 - [ERR_NEEDMOREPARAMS](https://modern.ircdocs.horse/#errneedmoreparams-461) (461)
 - [ERR_PASSWDMISMATCH](https://modern.ircdocs.horse/#errpasswdmismatch-464) (464)
+```
+  "<client> :Password incorrect"
+```
 - [ERR_NOOPERHOST](https://modern.ircdocs.horse/#errnooperhost-491) (491)
+```
+  "<client> :No O-lines for your host"
+```
+Indicates that an [OPER](https://modern.ircdocs.horse/#oper-message) command failed because the server has not been configured to allow connections from this client’s host to become an operator. The text used in the last param of this message may vary.
 - [RPL_YOUREOPER](https://modern.ircdocs.horse/#rplyoureoper-381) (381)
+```
+  "<client> :You are now an IRC operator"
+```
+Sent to a client which has just successfully issued an [OPER](https://modern.ircdocs.horse/#oper-message) command and gained [operator](https://modern.ircdocs.horse/#operators) status. The text used in the last param of this message varies wildly.
 
 
