@@ -36,8 +36,23 @@ Older versions of the protocol gave specific semantics to the <token> and allowe
 Numeric Replies:
 
 - [ERR_NEEDMOREPARAMS](https://modern.ircdocs.horse/#errneedmoreparams-461) (461)
+```
+  "<client> <command> :Not enough parameters"
+```
 
 - [ERR_NOORIGIN](https://modern.ircdocs.horse/#errnoorigin-409) (409)
+```
+"<client> :No origin specified"
+```
+
+## PONG command
+```
+   Command: PONG
+  Parameters: [<server>] <token>
+```
+The PONG command is used as a reply to [PING](https://modern.ircdocs.horse/#ping-message) commands, by both clients and servers. The <token> should be the same as the one in the PING message that triggered this PONG.
+
+Servers MUST send a <server> parameter, and clients SHOULD ignore it. It exists for historical reasons, and indicates the name of the server sending the PONG. Clients MUST NOT send a <server> parameter.
 
 
 
