@@ -47,5 +47,26 @@ The PONG command is used as a reply to [PING](https://modern.ircdocs.horse/#ping
 
 Servers MUST send a <server> parameter, and clients SHOULD ignore it. It exists for historical reasons, and indicates the name of the server sending the PONG. Clients MUST NOT send a <server> parameter.
 
+## OPER command
+```
+     Command: OPER
+  Parameters: <name> <password>
+```
+The OPER command is used by a normal user to obtain IRC operator privileges. Both parameters are required for the command to be successful.
+
+If the client does not send the correct password for the given name, the server replies with an ERR_PASSWDMISMATCH message and the request is not successful.
+
+If the client is not connecting from a valid host for the given name, the server replies with an ERR_NOOPERHOST message and the request is not successful.
+
+If the supplied name and password are both correct, and the user is connecting from a valid host, the RPL_YOUREOPER message is sent to the user. The user will also receive a [MODE](https://modern.ircdocs.horse/#mode-message) message indicating their new user modes, and other messages may be sent.
+
+The <name> specified by this command is separate to the accounts specified by SASL authentication, and is generally stored in the IRCd configuration.
+
+Numeric Replies:
+
+    [ERR_NEEDMOREPARAMS](https://modern.ircdocs.horse/#errneedmoreparams-461) (461)
+    [ERR_PASSWDMISMATCH](https://modern.ircdocs.horse/#errpasswdmismatch-464) (464)
+    [ERR_NOOPERHOST](https://modern.ircdocs.horse/#errnooperhost-491) (491)
+    [RPL_YOUREOPER](https://modern.ircdocs.horse/#rplyoureoper-381) (381)
 
 
