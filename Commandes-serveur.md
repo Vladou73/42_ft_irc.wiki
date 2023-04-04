@@ -47,7 +47,7 @@ Numeric Replies:
 
 ## PONG command
 ```
-   Command: PONG
+     Command: PONG
   Parameters: [<server>] <token>
 ```
 The PONG command is used as a reply to [PING](https://modern.ircdocs.horse/#ping-message) commands, by both clients and servers. The <token> should be the same as the one in the PING message that triggered this PONG.
