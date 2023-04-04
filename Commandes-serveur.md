@@ -63,10 +63,9 @@ If the supplied name and password are both correct, and the user is connecting f
 The <name> specified by this command is separate to the accounts specified by SASL authentication, and is generally stored in the IRCd configuration.
 
 Numeric Replies:
-
-    [ERR_NEEDMOREPARAMS](https://modern.ircdocs.horse/#errneedmoreparams-461) (461)
-    [ERR_PASSWDMISMATCH](https://modern.ircdocs.horse/#errpasswdmismatch-464) (464)
-    [ERR_NOOPERHOST](https://modern.ircdocs.horse/#errnooperhost-491) (491)
-    [RPL_YOUREOPER](https://modern.ircdocs.horse/#rplyoureoper-381) (381)
+[ERR_NEEDMOREPARAMS](https://modern.ircdocs.horse/#errneedmoreparams-461) (461)
+[ERR_PASSWDMISMATCH](https://modern.ircdocs.horse/#errpasswdmismatch-464) (464)
+[ERR_NOOPERHOST](https://modern.ircdocs.horse/#errnooperhost-491) (491)
+[RPL_YOUREOPER](https://modern.ircdocs.horse/#rplyoureoper-381) (381)
 
 
