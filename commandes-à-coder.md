@@ -1,7 +1,7 @@
 
 
 Command | Usage | Description
--- | --
+-- | -- | -- |
 Invite | channels | The INVITE command is used to invite a user to a channel.
 Join | channels | The JOIN command indicates that the client wants to join the given channel(s), each channel using the given key for it.
 Kick | channels | The KICK command can be used to request the forced removal of a user from a channel.
