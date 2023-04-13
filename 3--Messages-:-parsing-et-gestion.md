@@ -1,4 +1,5 @@
 Doc
+- la meilleure doc est ici : https://modern.ircdocs.horse/#message-parsing-and-assembly
 - http://chi.cs.uchicago.edu/chirc/irc.html#message-format
 - https://datatracker.ietf.org/doc/html/rfc2812#section-2.3
 
