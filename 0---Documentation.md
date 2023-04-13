@@ -7,6 +7,7 @@
 https://fr.wikipedia.org/wiki/RFC_1459#cite_note-RFC-2813-t-d-5
 
 - derniere version en cours : https://www.rfc-editor.org/rfc/rfc2813
+- Documentation complète et moderne sur les IRC : https://modern.ircdocs.horse/
 
 ### Repos IRC d'autres etudiants
 - Documentation écrite par des étudiants 42 ayant réalisé le projet : https://github.com/marineks/Ft_irc/blob/main/README.md
