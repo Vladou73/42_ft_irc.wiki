@@ -48,8 +48,7 @@ Message Examples:
   :dan-!d@localhost JOIN #test    ; dan- is joining the channel #test
 ```
 
-### PART
-Command: PART
+### Command: PART
 Parameters: `<channel>{,<channel>} [<reason>]`
 
 The PART command removes the client from the given channel(s). On sending a successful PART command, the user will receive a PART message from the server for each channel they have been removed from. <reason> is the reason that the client has left the channel(s).
