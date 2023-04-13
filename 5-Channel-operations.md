@@ -2,14 +2,14 @@ List of channel operations : https://modern.ircdocs.horse/#channel-operations
 
 ### Command: JOIN
 - Parameters: `<channel>{,<channel>} [<key>{,<key>}]`
-- The JOIN command is used by client to start listening a specific
-   channel. Whether or not a client is allowed to join a channel is
-   checked only by the local server the client is connected to
+
+- The JOIN command indicates that the client wants to join the given channel(s), each channel using the given key for it. The server receiving the command checks whether or not the client can join the given channel, and processes the request. Servers MUST process the parameters of this command as lists on incoming commands from clients, with the first <key> being used for the first <channel>, the second <key> being used for the second <channel>, etc.
+
 
 - To create a new channel or become part of an existing channel, a user is required to join the channel using the [JOIN](https://modern.ircdocs.horse/#join-message) command. If the channel doesn’t exist prior to joining, the channel is created and the creating user becomes a channel operator. If the channel already exists, whether or not the client successfully joins that channel depends on the modes currently set on the channel. For example, if the channel is set to invite-only mode (+i), the client only joins the channel if they have been invited by another user or they have been exempted from requiring an invite by the channel operators.
 - A user may be joined to several channels at once
 
-- The JOIN command indicates that the client wants to join the given channel(s), each channel using the given key for it. The server receiving the command checks whether or not the client can join the given channel, and processes the request. Servers MUST process the parameters of this command as lists on incoming commands from clients, with the first <key> being used for the first <channel>, the second <key> being used for the second <channel>, etc.
+- the first client who joins a #normal or a &local channel is made a [channel operator](https://modern.ircdocs.horse/#channel-operators), along with the appropriate channel membership prefix.
 
 - While a client is joined to a channel, they receive all relevant information about that channel including the JOIN, PART, KICK, and MODE messages affecting the channel. They receive all PRIVMSG and NOTICE messages sent to the channel, and they also receive QUIT messages from other clients joined to the same channel (to let them know those users have left the channel and the network). This allows them to keep track of other channel members and channel modes.
 
