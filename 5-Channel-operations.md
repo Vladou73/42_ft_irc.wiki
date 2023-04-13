@@ -1,7 +1,7 @@
 List of channel operations : https://modern.ircdocs.horse/#channel-operations
 
 ### Command: JOIN
-- Parameters: <channel>{,<channel>} [<key>{,<key>}]
+- Parameters: `<channel>{,<channel>} [<key>{,<key>}]`
 - The JOIN command is used by client to start listening a specific
    channel. Whether or not a client is allowed to join a channel is
    checked only by the local server the client is connected to
