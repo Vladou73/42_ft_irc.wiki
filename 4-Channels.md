@@ -1,4 +1,6 @@
-https://www.rfc-editor.org/rfc/rfc2813#section-4.2
+### Documentation officielle
+- channel protocol : https://datatracker.ietf.org/doc/html/rfc2811
+- channel part of the server protocol : https://www.rfc-editor.org/rfc/rfc2813#section-4.2
 
 -  It is also REQUIRED that servers keep a nickname
    history to ensure that wherever a <nick> parameter is given, the
