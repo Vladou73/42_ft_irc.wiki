@@ -41,3 +41,6 @@ The commands which may only be used by channel moderators include:
    history to ensure that wherever a <nick> parameter is given, the
    server check its history in case it has recently been changed.
 
+## A VERIFIER
+- Doit on s'occuper des prefixes ? https://modern.ircdocs.horse/#channel-membership-prefixes
+- Doit-on inclure des modes dans les channels ?
