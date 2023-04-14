@@ -60,3 +60,8 @@ Errors - For each channel in the parameter of this command
 
 
 This message may be sent from a server to a client to notify the client that someone has been removed from a channel. In this case, the message `<source>` will be the client who is being removed, and `<channel>` will be the channel which that client has been removed from. Servers SHOULD NOT send multiple channels in this message to clients, and SHOULD distribute these multiple-channel PART messages as a series of messages with a single channel name on each. If a PART message is distributed in this way, `<reason>` (if it exists) should be on each of these messages.
+
+Numeric Replies:
+- [ERR_NEEDMOREPARAMS](https://modern.ircdocs.horse/#errneedmoreparams-461) (461)
+- [ERR_NOSUCHCHANNEL](https://modern.ircdocs.horse/#errnosuchchannel-403) (403)
+- [ERR_NOTONCHANNEL](https://modern.ircdocs.horse/#errnotonchannel-442) (442)
