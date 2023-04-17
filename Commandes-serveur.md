@@ -107,4 +107,37 @@ Message Example:
 ```
 
 
+## MODE command
+Parameters: `<target> [<modestring> [<mode arguments>...]]`
+The MODE command is used to set or remove options (or modes) from a given target.
 
+### User mode
+https://modern.ircdocs.horse/#user-mode - A priori pas besoin de faire la partie user mode, ce n'est pas demandé dans le sujet
+
+### Channel mode
+https://modern.ircdocs.horse/#channel-mode
+
+
+ERRORS
+- If `<target>` is a channel that does not exist, the [ERR_NOSUCHCHANNEL](https://modern.ircdocs.horse/#errnosuchchannel-403) (403) numeric is returned.
+- If <modestring> is given, the user sending the command MUST have appropriate channel privileges on the target channel to change the modes given. If a user does not have appropriate privileges to change modes on the target channel, the server MUST NOT process the message, and [ERR_CHANOPRIVSNEEDED](https://modern.ircdocs.horse/#errchanoprivsneeded-482) (482) numeric is returned.
+
+NO ERRORS
+- If `<modestring>` is not given, the [RPL_CHANNELMODEIS](https://modern.ircdocs.horse/#rplchannelmodeis-324) (324) numeric is returned. Servers MAY choose to hide sensitive information such as channel keys when sending the current modes. Servers MAY also return the [RPL_CREATIONTIME](https://modern.ircdocs.horse/#rplcreationtime-329) (329) numeric following RPL_CHANNELMODEIS.
+- If `<modestring>` is given and If the user has permission to change modes on the target, the supplied modes will be applied based on the type of the mode (see below). For type A, B, and C modes, arguments will be sequentially obtained from <mode arguments>. If a type B or C mode does not have a parameter when being set, the server MUST ignore that mode. If a type A mode has been sent without an argument, the contents of the list MUST be sent to the user, unless it contains sensitive information the user is not allowed to access. When the server is done processing the modes, a MODE command is sent to all members of the channel containing the mode changes. Servers MAY choose to hide sensitive information when sending the mode changes.
+
+### modestring
+`<modestring>` starts with a plus (`+`, 0x2B) or minus (`-`, 0x2D) character, and is made up of the following characters:
+- `+`: Adds the following mode(s).
+- `-`: Removes the following mode(s).
+- `a-zA-Z`: Mode letters, indicating which modes are to be added/removed.
+
+### mode types
+There are four categories of channel modes, defined as follows:
+
+- Type A: Modes that add or remove an address to or from a list. These modes MUST always have a parameter when sent from the server to a client. A client MAY issue this type of mode without an argument to obtain the current contents of the list. The numerics used to retrieve contents of Type A modes depends on the specific mode. Also see the [EXTBAN](https://modern.ircdocs.horse/#extban-parameter) parameter.
+- Type B: Modes that change a setting on a channel. These modes MUST always have a parameter.
+- Type C: Modes that change a setting on a channel. These modes MUST have a parameter when being set, and MUST NOT have a parameter when being unset.
+- Type D: Modes that change a setting on a channel. These modes MUST NOT have a parameter.
+
+https://modern.ircdocs.horse/#channel-modes
