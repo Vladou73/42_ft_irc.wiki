@@ -166,3 +166,5 @@ Numeric Replies:
     [ERR_NOOPERHOST](https://modern.ircdocs.horse/#errnooperhost-491) (491)
     [RPL_YOUREOPER](https://modern.ircdocs.horse/#rplyoureoper-381) (381)
 
+### config file
+https://www.unrealircd.org/docs/Configuration#Oper_block
