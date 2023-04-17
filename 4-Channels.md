@@ -21,8 +21,10 @@ https://modern.ircdocs.horse/#channel-types : There are several types of channel
 - server-specific or [local channels](https://modern.ircdocs.horse/#local-channels-), where the clients connected can only see and talk to other clients on the same server. The prefix character for this type of channel is (`&`, 0x26).
 - Other types of channels are described in the [Channel Types](https://modern.ircdocs.horse/#channel-types) section.
 
-### Modes
+### Modes -> est ce qu'on doit le faire ?
 channel modes can alter the characteristics and behaviour of individual channels. See the [Channel Modes](https://modern.ircdocs.horse/#channel-modes) section for more information on these.
+
+- ON NE TRAITE PAS LES USER MODE, SEULEMENT LES CHANNEL MODES https://modern.ircdocs.horse/#user-modes
 
 ### Topic
 Channels also contain a [topic](https://modern.ircdocs.horse/#topic-message). The topic is a line shown to all users when they join the channel, and all users in the channel are notified when the topic of a channel is changed. Channel topics commonly state channel rules, links, quotes from channel members, a general description of the channel, or whatever the [channel operators](https://modern.ircdocs.horse/#channel-operators) want to share with the clients in their channel.
