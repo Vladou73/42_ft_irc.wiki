@@ -111,7 +111,14 @@ Parameters: `<target> [<modestring> [<mode arguments>...]]`
 The MODE command is used to set or remove options (or modes) from a given target.
 
 ### User mode
-https://modern.ircdocs.horse/#user-mode - A priori pas besoin de faire la partie user mode, ce n'est pas demandé dans le sujet
+https://modern.ircdocs.horse/#user-mode
+
+
+- If `<target>` is a nickname that does not exist on the network, the [ERR_NOSUCHNICK](https://modern.ircdocs.horse/#errnosuchnick-401) (401) numeric is returned. If <target> is a different nick than the user who sent the command, the [ERR_USERSDONTMATCH](https://modern.ircdocs.horse/#errusersdontmatch-502) (502) numeric is returned.
+- If `<modestring>` is not given, the [RPL_UMODEIS](https://modern.ircdocs.horse/#rplumodeis-221) (221) numeric is sent back containing the current modes of the target user.
+- If `<modestring>` is given, the supplied modes will be applied, and a MODE message will be sent to the user containing the changed modes.
+- If one or more modes sent are not implemented on the server, the server MUST apply the modes that are implemented, and then send the [ERR_UMODEUNKNOWNFLAG](https://modern.ircdocs.horse/#errumodeunknownflag-501) (501) in reply along with the MODE message.
+
 
 ### Channel mode
 https://modern.ircdocs.horse/#channel-mode
