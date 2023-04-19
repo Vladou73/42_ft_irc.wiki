@@ -160,11 +160,35 @@ The `<name>` specified by this command is separate to the accounts specified by 
 Exemple : `OPER foo bar` ; Attempt to register as an operator using a name of "foo" and the password "bar".
 
 Numeric Replies:
-
-    [ERR_NEEDMOREPARAMS](https://modern.ircdocs.horse/#errneedmoreparams-461) (461)
-    [ERR_PASSWDMISMATCH](https://modern.ircdocs.horse/#errpasswdmismatch-464) (464)
-    [ERR_NOOPERHOST](https://modern.ircdocs.horse/#errnooperhost-491) (491)
-    [RPL_YOUREOPER](https://modern.ircdocs.horse/#rplyoureoper-381) (381)
+- [ERR_NEEDMOREPARAMS](https://modern.ircdocs.horse/#errneedmoreparams-461) (461)
+- [ERR_PASSWDMISMATCH](https://modern.ircdocs.horse/#errpasswdmismatch-464) (464)
+- [ERR_NOOPERHOST](https://modern.ircdocs.horse/#errnooperhost-491) (491)
+- [RPL_YOUREOPER](https://modern.ircdocs.horse/#rplyoureoper-381) (381)
 
 ### config file
 https://www.unrealircd.org/docs/Configuration#Oper_block
+
+
+## KILL
+Parameters: `<nickname>` `<comment>`
+
+The KILL command is used to close the connection between a given client and the server they are connected to. KILL is a privileged command and is available only to IRC Operators. `<nickname>` represents the user to be ‘killed’, and `<comment>` is shown to all users and to the user themselves upon being killed.
+
+### Errors
+- If the operator tries to remove a remote user but is not privileged to, they should receive the [ERR_NOPRIVS](https://modern.ircdocs.horse/#errnoprivs-723) (723) numeric.
+
+When a KILL command is used
+- the client being killed receives the KILL message, and the `<source>` of the message SHOULD be the operator who performed the command.
+- The user being killed and every user sharing a channel with them receives a [QUIT](https://modern.ircdocs.horse/#quit-message) message representing that they are leaving the network. The `<reason>` on this QUIT message typically has the form: "Killed (<killer> (<reason>))" where <killer> is the nickname of the user who performed the KILL.
+- The user being killed then receives the [ERROR](https://modern.ircdocs.horse/#error-message) message, typically containing a `<reason>` of "Closing Link: <servername> (Killed (<killer> (<reason>)))". After this, their connection is closed.
+
+
+Clients can rejoin instantly after this command is performed on them.
+
+
+ Numeric Replies:
+- `ERR_NOPRIVILEGES`
+- `ERR_NEEDMOREPARAMS`
+- `ERR_NOSUCHNICK`
+- `ERR_CANTKILLSERVER`
+
