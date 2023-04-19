@@ -1,6 +1,5 @@
-Doc a creer
-
-[https://modern.ircdocs.horse/#command](https://modern.ircdocs.horse/#command)
+- [https://modern.ircdocs.horse/#command](https://modern.ircdocs.horse/#command)
+- https://datatracker.ietf.org/doc/html/rfc2812
 
 # REPLIES
 Upon successful completion of the registration process, the server MUST send, in this order, the [RPL_WELCOME](https://modern.ircdocs.horse/#rplwelcome-001) (001), [RPL_YOURHOST](https://modern.ircdocs.horse/#rplyourhost-002) (002), [RPL_CREATED](https://modern.ircdocs.horse/#rplcreated-003) (003), [RPL_MYINFO](https://modern.ircdocs.horse/#rplmyinfo-004) (004), and at least one [RPL_ISUPPORT](https://modern.ircdocs.horse/#rplisupport-005) (005) numeric to the client. The server SHOULD then respond as though the client sent the [LUSERS](https://modern.ircdocs.horse/#lusers-message) command and return the appropriate numerics. If the user has client modes set on them automatically upon joining the network, the server SHOULD send the client the [RPL_UMODEIS](https://modern.ircdocs.horse/#rplumodeis-221) (221) reply or a [MODE](https://modern.ircdocs.horse/#mode-message) message with the client as target, preferably the former. The server MAY send other numerics and messages. The server MUST then respond as though the client sent it the [MOTD](https://modern.ircdocs.horse/#motd-message) command, i.e. it must send either the successful [Message of the Day](https://modern.ircdocs.horse/#motd-message) numerics or the [ERR_NOMOTD](https://modern.ircdocs.horse/#errnomotd-422) (422) numeric.
@@ -174,19 +173,16 @@ Parameters: `<nickname>` `<comment>`
 
 The KILL command is used to close the connection between a given client and the server they are connected to. KILL is a privileged command and is available only to IRC Operators. `<nickname>` represents the user to be ‘killed’, and `<comment>` is shown to all users and to the user themselves upon being killed.
 
-### Errors
-- If the operator tries to remove a remote user but is not privileged to, they should receive the [ERR_NOPRIVS](https://modern.ircdocs.horse/#errnoprivs-723) (723) numeric.
-
 When a KILL command is used
 - the client being killed receives the KILL message, and the `<source>` of the message SHOULD be the operator who performed the command.
-- The user being killed and every user sharing a channel with them receives a [QUIT](https://modern.ircdocs.horse/#quit-message) message representing that they are leaving the network. The `<reason>` on this QUIT message typically has the form: "Killed (<killer> (<reason>))" where <killer> is the nickname of the user who performed the KILL.
-- The user being killed then receives the [ERROR](https://modern.ircdocs.horse/#error-message) message, typically containing a `<reason>` of "Closing Link: <servername> (Killed (<killer> (<reason>)))". After this, their connection is closed.
+- The user being killed and every user sharing a channel with them receives a [QUIT](https://modern.ircdocs.horse/#quit-message) message representing that they are leaving the network. The `<reason>` on this QUIT message typically has the form: `Killed (<killer> (<reason>))` where `<killer>` is the nickname of the user who performed the KILL.
+- The user being killed then receives the [ERROR](https://modern.ircdocs.horse/#error-message) message, typically containing a `<reason>` of `Closing Link: <servername> (Killed (<killer> (<reason>)))`. After this, their connection is closed.
 
 
 Clients can rejoin instantly after this command is performed on them.
 
 
- Numeric Replies:
+### Numeric Replies:
 - `ERR_NOPRIVILEGES`
 - `ERR_NEEDMOREPARAMS`
 - `ERR_NOSUCHNICK`
