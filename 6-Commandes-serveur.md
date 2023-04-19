@@ -119,6 +119,11 @@ https://modern.ircdocs.horse/#user-mode
 - If `<modestring>` is given, the supplied modes will be applied, and a MODE message will be sent to the user containing the changed modes.
 - If one or more modes sent are not implemented on the server, the server MUST apply the modes that are implemented, and then send the [ERR_UMODEUNKNOWNFLAG](https://modern.ircdocs.horse/#errumodeunknownflag-501) (501) in reply along with the MODE message.
 
+Numeric replies
+- ERR_NEEDMOREPARAMS              
+- ERR_UMODEUNKNOWNFLAG
+- RPL_UMODEIS
+- ERR_USERSDONTMATCH
 
 ### Channel mode
 https://modern.ircdocs.horse/#channel-mode
