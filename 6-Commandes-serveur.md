@@ -179,6 +179,21 @@ When a KILL command is used
 - The user being killed then receives the [ERROR](https://modern.ircdocs.horse/#error-message) message, typically containing a `<reason>` of `Closing Link: <servername> (Killed (<killer> (<reason>)))`. After this, their connection is closed.
 
 
+Autre documentation, ce n'est pas la même chose qui est demandée https://datatracker.ietf.org/doc/html/rfc2812#section-3.7.1
+When a client is removed as the result of a KILL message, the server
+   SHOULD add the nickname to the list of unavailable nicknames in an
+   attempt to avoid clients to reuse this name immediately which is
+   usually the pattern of abusive behaviour often leading to useless
+   "KILL loops".  See the "IRC Server Protocol" document [[IRC-SERVER](https://datatracker.ietf.org/doc/html/rfc2812#ref-IRC-SERVER)]
+   for more information on this procedure.
+
+   The comment given MUST reflect the actual reason for the KILL.For users it is left
+   up to them to provide an adequate reason to satisfy others who see
+   it.  To prevent/discourage fake KILLs from being generated to hide
+   the identify of the KILLer, the comment also shows a 'kill-path'
+   which is updated by each server it passes through, each prepending
+   its name to the path.
+
 Clients can rejoin instantly after this command is performed on them.
 
 
