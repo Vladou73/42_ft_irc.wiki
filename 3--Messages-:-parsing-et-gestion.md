@@ -115,3 +115,8 @@ The specific parts of an IRC message are:
 These message parts, and parameters themselves, are separated by one or more ASCII SPACE characters (' ', 0x20).
 
 Most IRC servers limit messages to 512 bytes in length, including the trailing CR-LF characters. Implementations which include [message tags](https://ircv3.net/specs/extensions/message-tags.html) need to allow additional bytes for the tags section of a message; clients must allow 8191 additional bytes and servers must allow 4096 additional bytes.
+
+## Numeric replies
+Most messages sent from a client to a server generates a reply of some sort. The most common form of reply is the numeric reply, used for both errors and normal replies. Distinct from a normal message, a numeric reply MUST contain a <source> and use a three-digit numeric as the command. A numeric reply SHOULD contain the target of the reply as the first parameter of the message. A numeric reply is not allowed to originate from a client.
+
+In all other respects, a numeric reply is just like a normal message.
